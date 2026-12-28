@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public-Data AI Actors — SEC EDGAR, US Business Registries &amp; Google Ads Transparency</title>
+<meta name="description" content="Three open, MCP-ready Apify Actors built on official public data sources with transparent pay-per-event pricing, bounded defaults and no residential proxy by default.">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --muted:#8b949e; --green:#58d68d; --blue:#58a6ff; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:48px 24px 80px }
+  header { border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px }
+  h1 { font-size:2.2rem; line-height:1.2; margin:0 0 12px }
+  .sub { color:var(--muted); font-size:1.1rem; max-width:720px; margin:0 }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 10px; font-size:.8rem; color:var(--green); margin:0 6px 6px 0 }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin:0 0 22px }
+  .card h2 { margin:0 0 6px; font-size:1.35rem }
+  .card .slug { color:var(--muted); font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.85rem; margin-bottom:12px }
+  .card p { margin:0 0 14px }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.9rem }
+  th,td { border:1px solid var(--line); padding:7px 10px; text-align:left }
+  th { background:#1c2128; color:var(--muted); font-weight:600 }
+  code,pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace }
+  code { background:#1c2128; padding:1px 5px; border-radius:4px; font-size:.88em }
+  pre { background:#0b0f14; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:.85rem }
+  .btn { display:inline-block; background:var(--green); color:#0d1117; font-weight:700; text-decoration:none; padding:9px 16px; border-radius:7px; margin:6px 8px 0 0 }
+  .btn.alt { background:transparent; color:var(--blue); border:1px solid var(--blue); font-weight:600 }
+  footer { border-top:1px solid var(--line); margin-top:44px; padding-top:22px; color:var(--muted); font-size:.9rem }
+  a { color:var(--blue) }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Three open, MCP-ready public-data Actors</h1>
+  <p class="sub">Built on official public APIs and allowlisted open registries. Clean JSON schemas, transparent pay-per-event pricing, bounded no-input defaults, and no residential proxy by default. Each Actor has a documented MCP no-input audit and automated tests.</p>
+  <div style="margin-top:16px">
+    <span class="tag">151 passing tests</span>
+    <span class="tag">Limited permissions</span>
+    <span class="tag">Pay per event</span>
+    <span class="tag">MCP no-input audited</span>
+  </div>
+</header>
+
+<section class="card">
+  <h2>1. SEC EDGAR AI Briefing</h2>
+  <div class="slug">sanonymous/sec-edgar-ai-briefing</div>
+  <p>Fetch 10-K, 10-Q, 8-K, Form 4 and 13F filings from the official SEC EDGAR public API and produce an AI briefing, a deterministic extractive brief, or a risk-factor diff against the prior same-form filing.</p>
+  <table>
+    <tr><th>PPE event</th><th>Price</th><th>Charged when</th></tr>
+    <tr><td><code>filing-fetched</code></td><td>$0.0005</td><td>Official filing fetched &amp; parsed</td></tr>
+    <tr><td><code>extractive-brief</code></td><td>$0.005</td><td>Deterministic brief produced</td></tr>
+    <tr><td><code>ai-brief</code></td><td>$0.05</td><td>LLM briefing validated &amp; delivered</td></tr>
+    <tr><td><code>risk-factor-diff</code></td><td>$0.002</td><td>Prior + current risk-factor comparison produced</td></tr>
+  </table>
+  <p><strong>Starter input:</strong> <code>{"tickers":["AAPL"],"maxFilings":1,"mode":"extractive"}</code> — small, bounded, predictable cost. Apify compute billed separately.</p>
+  <a class="btn" href="https://apify.com/sanonymous/sec-edgar-ai-briefing">Try SEC EDGAR AI Briefing</a>
+  <a class="btn alt" href="https://console.apify.com/actors/vxJORqrSrBtm7qPxm#/input">Open input schema</a>
+</section>
+
+<section class="card">
+  <h2>2. US New Business Leads + AI Qualification</h2>
+  <div class="slug">sanonymous/us-new-business-ai-enricher</div>
+  <p>Enrich a company list from allowlisted US public registries and open data endpoints, with a source URL for each enriched field and an optional AI qualification step. Proxy off by default; source terms confirmed before use.</p>
+  <p>Bounded no-input defaults and a hard per-run charge ceiling prevent surprise spend on empty-body MCP calls. Every chargeable event fires only after its output is produced.</p>
+  <a class="btn" href="https://apify.com/sanonymous/us-new-business-ai-enricher">Try US Business Enricher</a>
+  <a class="btn alt" href="https://console.apify.com/actors/lsDjWXsYGqiByIShp#/input">Open input schema</a>
+</section>
+
+<section class="card">
+  <h2>3. Google Ads Transparency + AI Ad-Angle Analysis</h2>
+  <div class="slug">sanonymous/google-ads-transparency-ai</div>
+  <p>Analyze public Google Ads Transparency data and extract creative angles. Honest dual-mode design: supply an <code>adsJson</code> feed for low-cost deterministic runs, or enable browser rendering with the residential proxy group at your own cost.</p>
+  <p>Empty input fails fast with an actionable message instead of launching an expensive browser run.</p>
+  <a class="btn" href="https://apify.com/sanonymous/google-ads-transparency-ai">Try Google Ads Transparency AI</a>
+  <a class="btn alt" href="https://console.apify.com/actors/YPthINuSoXnlJFhuD#/input">Open input schema</a>
+</section>
+
+<section class="card">
+  <h2>Related: independent off-host evidence verifier</h2>
+  <p>AttestKit is an MIT open-core verifier for application/canary telemetry written to S3 — an independent off-host Merkle score recomputable from S3 objects alone. It complements, not replaces, CloudTrail log validation.</p>
+  <a class="btn alt" href="https://github.com/shahzadifizza184-ai/attestkit">Open-source verifier</a>
+  <a class="btn alt" href="https://parasbutt.gumroad.com/l/attestkit-deployment-kit">Deployment Kit ($299)</a>
+</section>
+
+<footer>
+  <p>All data comes from official public APIs or allowlisted public sources. No residential proxy bypass by default. Prices shown are publisher-set pay-per-event rates; Apify platform compute is billed separately. No ratings, user counts, or earnings claims are made.</p>
+  <p>Built by <a href="https://apify.com/sanonymous">sanonymous</a> · <a href="https://github.com/shahzadifizza184-ai/attestkit">AttestKit open core</a></p>
+</footer>
+</div>
+</body>
+</html>
