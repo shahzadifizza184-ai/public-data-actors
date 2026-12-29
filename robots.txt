@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shahzadifizza184-ai.github.io/public-data-actors/sitemap.xml

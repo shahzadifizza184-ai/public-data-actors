@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent off-host Merkle attestation for canary evidence under SOC 2 CC7.2</title>
+<meta name="description" content="An independent off-host Merkle attestation design for S3 canary and application telemetry, with auditor replay steps, SOC 2 CC7.2 / NIST AU-9 / ISO 27001 A.8.15 mapping, and explicit trust-boundary exclusions.">
+<link rel="canonical" href="https://shahzadifizza184-ai.github.io/public-data-actors/guides/off-host-merkle-attestation-soc2-cc72.html">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --muted:#8b949e; --green:#58d68d; --blue:#58a6ff; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:48px 24px 80px }
+  header { border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px }
+  h1 { font-size:2.2rem; line-height:1.2; margin:0 0 12px }
+  .sub { color:var(--muted); font-size:1.1rem; max-width:720px; margin:0 }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 10px; font-size:.8rem; color:var(--green); margin:0 6px 6px 0 }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin:0 0 22px }
+  .card h2 { margin:0 0 6px; font-size:1.35rem }
+  .card .slug { color:var(--muted); font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.85rem; margin-bottom:12px }
+  .card p { margin:0 0 14px }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:.9rem }
+  th,td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top }
+  th { background:#1c2128; color:var(--muted); font-weight:600 }
+  code,pre { font-family:ui-monospace,SFMono-Regular,Consolas,monospace }
+  code { background:#1c2128; padding:1px 5px; border-radius:4px; font-size:.88em }
+  pre { background:#0b0f14; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:.85rem }
+  .btn { display:inline-block; background:var(--green); color:#0d1117; font-weight:700; text-decoration:none; padding:9px 16px; border-radius:7px; margin:6px 8px 0 0 }
+  .btn.alt { background:transparent; color:var(--blue); border:1px solid var(--blue); font-weight:600 }
+  footer { border-top:1px solid var(--line); margin-top:44px; padding-top:22px; color:var(--muted); font-size:.9rem }
+  a { color:var(--blue) }
+  .nav { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:10px 16px; margin:0 0 28px; font-size:.92rem }
+  .nav strong { color:var(--fg); font-weight:600 }
+  .nav a { text-decoration:none }
+  .nav a:hover { text-decoration:underline }
+  .crumb { color:var(--muted); font-size:.85rem; margin:0 0 14px }
+  article h1 { font-size:2rem; line-height:1.25; margin:0 0 14px }
+  article h2 { font-size:1.35rem; line-height:1.35; margin:34px 0 10px; padding-top:12px; border-top:1px solid var(--line) }
+  article h3 { font-size:1.08rem; margin:22px 0 8px }
+  article p, article li { max-width:760px }
+  article ul, article ol { padding-left:22px }
+  article li { margin:0 0 8px }
+  .meta { color:var(--muted); font-size:.88rem; margin:0 0 22px }
+  .note { border-left:3px solid var(--green); padding:2px 0 2px 16px; color:var(--fg); background:rgba(88,214,141,.05); margin:18px 0 }
+  .price { color:var(--green); font-weight:700; white-space:nowrap }
+  @media (max-width:600px) { .wrap { padding:28px 16px 60px } h1, article h1 { font-size:1.7rem } table { font-size:.82rem } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Independent off-host Merkle attestation for canary evidence under SOC 2 CC7.2","description":"An independent off-host Merkle attestation design for S3 canary and application telemetry, with auditor replay steps, SOC 2 CC7.2 / NIST AU-9 / ISO 27001 A.8.15 mapping, and explicit trust-boundary exclusions.","url":"https://shahzadifizza184-ai.github.io/public-data-actors/guides/off-host-merkle-attestation-soc2-cc72.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://shahzadifizza184-ai.github.io/public-data-actors/guides/off-host-merkle-attestation-soc2-cc72.html"},"datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Paras Ali Butt"},"publisher":{"@type":"Organization","name":"Public-Data AI Actors","url":"https://shahzadifizza184-ai.github.io/public-data-actors/"},"about":["AWS CloudTrail log validation","Amazon S3 telemetry integrity","off-host Merkle attestation","SOC 2 CC7.2 evidence"],"isAccessibleForFree":true}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Independent off-host Merkle attestation for canary evidence under SOC 2 CC7.2</h1>
+</header>
+<nav class="nav" aria-label="Site sections">
+  <strong>Sections:</strong>
+  <a href="https://shahzadifizza184-ai.github.io/public-data-actors/">Home</a>
+  <a href="https://shahzadifizza184-ai.github.io/public-data-actors/guides/cloudtrail-vs-application-telemetry.html">Guide: CloudTrail vs application telemetry</a>
+  <a href="https://shahzadifizza184-ai.github.io/public-data-actors/guides/off-host-merkle-attestation-soc2-cc72.html">Guide: Off-host Merkle attestation</a>
+  <a href="https://shahzadifizza184-ai.github.io/public-data-actors/posts/index.html">Posts</a>
+  <a href="https://shahzadifizza184-ai.github.io/public-data-actors/products/index.html">Products</a>
+</nav>
+<article>
+<p class="meta">Technical guide · 2026-12-30 · Companion: <a href="https://shahzadifizza184-ai.github.io/public-data-actors/guides/cloudtrail-vs-application-telemetry.html">CloudTrail log validation vs application telemetry</a></p>
+<p>SOC 2 CC7.2 requires the entity to implement controls to detect and prevent unauthorized software or data from being introduced into the system, or otherwise affecting system components. For teams that collect canary and application telemetry in Amazon S3, the operational question is narrower and concrete: how do you show an auditor that the evidence used to evaluate monitoring and change control has not been altered after it was recorded?</p>
+<p>This article describes an independent off-host Merkle attestation design for that question, its control mapping, and the claims it deliberately refuses to make.</p>
+
+<h2>The evidence problem in canary programs</h2>
+<p>A canary program usually has two artifacts: the canary result stream and the record of what happened when a change was deployed. Both are commonly written to S3 as JSON or structured log objects. Under CC7.2, an auditor may ask how you detect unauthorized changes and how you preserve the evidence that detection worked.</p>
+<p>The awkward part is that the team producing the telemetry also administers the bucket holding it. Even with versioning and restrictive IAM, the evidence chain terminates inside the same administrative boundary that the control is meant to observe. CloudTrail log validation helps, but as covered in the <a href="https://shahzadifizza184-ai.github.io/public-data-actors/guides/cloudtrail-vs-application-telemetry.html">companion article</a>, it authenticates AWS-delivered CloudTrail files; it does not attest to arbitrary application or canary telemetry objects in your S3 buckets.</p>
+<p>An independent anchor introduces a second administrative boundary.</p>
+
+<h2>Architecture: two accounts, one canonical inventory</h2>
+<p>The design uses two AWS accounts:</p>
+<ul>
+<li><strong>Telemetry account.</strong> The existing account where workloads and canary runners write evidence objects to designated S3 prefixes. Nothing in the producing workload is given a role in the verification account.</li>
+<li><strong>Independent verification account.</strong> A separate account owned by the buyer, hosting the anchor job, the recorded roots, and the auditor report artifacts. It has least-privilege read-only access to the designated telemetry prefixes, scoped by bucket, prefix, and KMS key. No wildcard administration, no organization-wide roles.</li>
+</ul>
+<p>The anchor job constructs a canonical inventory of the objects in scope and computes a Merkle root over them. A practical canonical leaf includes a deterministic encoding of the object key, its version identifier where versioning is enabled, and the hash of the object's raw bytes. Leaves are sorted by key before pairwise hashing so that tree construction does not depend on S3 listing order. The resulting root, anchor timestamp, scope definition, and canonicalization rules are recorded in the verification account alongside a compact report.</p>
+<p>The verifier is off-host relative to the producing workload and has no SaaS dependency. No third-party service holds hashes, objects, or reports; the vendor is never granted production AWS access. Everything is deployed by the buyer from SAM or CDK templates in accounts the buyer controls.</p>
+
+<h2>Why Merkle, and why canonicalization matters</h2>
+<p>A single aggregate hash over concatenated objects would force the auditor to fetch every object in the exact original order to check anything. A Merkle tree produces a root that is still recomputable from the objects alone, while making the scope and ordering explicit through the canonicalization rules.</p>
+<p>Canonicalization is where most home-grown schemes become unauditable. The rules must specify key encoding, version handling, sort order, hash algorithm, and how excluded objects are identified. Any object admitted after anchoring changes the inventory; any object modified after anchoring changes its leaf hash. A tamper-test script exercises both properties in a non-production bucket by mutating one object and showing that recomputation fails. Without that test, the control has never been demonstrated to fail.</p>
+
+<h2>Auditor verification procedure</h2>
+<p>The sample auditor report is built so the auditor can work from S3 objects alone:</p>
+<ol>
+<li>Read the scope definition, canonicalization rules, anchored root, and anchor timestamp from the verification account export.</li>
+<li>Enumerate the designated S3 objects at the audited point in time, using the documented prefix and version rules.</li>
+<li>Recompute leaf hashes and the Merkle root using the documented ordering.</li>
+<li>Compare the recomputed root against the anchored root and record agreement or divergence, with any divergent object keys named.</li>
+<li>Retain the report, the scope definition, and the recomputation output as audit evidence.</li>
+</ol>
+<p>Notice what is absent: no call to a vendor API, no trust in an application log line, and no requirement that the auditor accept the producing team's pipeline as authoritative.</p>
+
+<h2>Control mapping with exclusions</h2>
+<table>
+<tr><th>Control</th><th>What the attestation supports</th><th>What it does not cover</th></tr>
+<tr><td>SOC 2 CC7.2</td><td>Tamper-evident evidence that designated canary and application telemetry objects remained intact after anchoring, supporting detection and change-control evidence.</td><td>Does not detect unauthorized software on hosts, does not prove endpoint hygiene, and does not prove a canary executed if no telemetry was produced.</td></tr>
+<tr><td>NIST SP 800-53 AU-9</td><td>Protection of audit and telemetry records against unauthorized modification after anchoring, with an independently recomputable integrity check.</td><td>Does not replace access controls, versioning, or Object Lock on the source bucket; does not authenticate AWS-delivered CloudTrail files.</td></tr>
+<tr><td>ISO/IEC 27001 A.8.15</td><td>Integrity-preservation evidence for designated telemetry logs retained in S3, documented for auditor recomputation.</td><td>Is not a logging configuration review, a certification, or an audit opinion.</td></tr>
+</table>
+<p>These mappings are evidence support, not a compliance conclusion. Your auditor determines sufficiency in the context of your full control environment.</p>
+
+<h2>The trust boundary</h2>
+<p>Three statements belong in every report and every control description:</p>
+<ul>
+<li>AttestKit proves that the telemetry objects anchored at time T match the objects present in S3 when the auditor recomputes the Merkle score, assuming the independent verification account and anchor process are operated as documented.</li>
+<li>It does <strong>not</strong> prove the host was uncompromised before it wrote the telemetry. A compromised producer can write plausible telemetry that is faithfully attested.</li>
+<li>It does <strong>not</strong> prove a canary fired if no telemetry was generated. Missing telemetry requires separate alerting on absence of expected signals.</li>
+</ul>
+<p>It complements CloudTrail log validation rather than replacing it. CloudTrail authenticates AWS-delivered files; this design attests to application-level telemetry objects under your own administrative control.</p>
+
+<h2>Getting started</h2>
+<p>Start by defining the evidence scope: which buckets, prefixes, object classes, and retention window matter to your auditor. Confirm you have a separate AWS account for the verifier and a non-production bucket for the tamper test. If no canary or application telemetry is being written to S3 yet, build that path first; a verifier with nothing to anchor produces no useful evidence.</p>
+<p>The <strong>AttestKit Deployment Kit</strong> ($299, one-time) ships the sanitized verifier core, least-privilege IAM, SAM/CDK deploy, tamper-test script, sample auditor report, control-mapping workbook, and trust-boundary brief.</p>
+<div class="note">Assess your posture first with the <a href="https://parasbutt.gumroad.com/l/khysub">AttestKit Evidence Quick-Check ($29)</a>, then <a href="https://parasbutt.gumroad.com/l/attestkit-deployment-kit">purchase and download the AttestKit Deployment Kit ($299)</a>. Review the public verifier core and technical notes at <a href="https://github.com/shahzadifizza184-ai/attestkit">github.com/shahzadifizza184-ai/attestkit</a>, browse the <a href="https://shahzadifizza184-ai.github.io/public-data-actors/products/index.html">full product catalog</a>, or start from the <a href="https://shahzadifizza184-ai.github.io/public-data-actors/">public-data Actors hub</a>.</div>
+</article>
+<footer>
+  <p>All data comes from official public APIs or allowlisted public sources. No residential proxy bypass by default. Prices shown are publisher-set pay-per-event rates; Apify platform compute is billed separately. No ratings, user counts, or earnings claims are made.</p>
+  <p>Built by <a href="https://apify.com/sanonymous">sanonymous</a> · <a href="https://github.com/shahzadifizza184-ai/attestkit">AttestKit open core</a> · <a href="https://shahzadifizza184-ai.github.io/public-data-actors/">Hub</a> · <a href="https://shahzadifizza184-ai.github.io/public-data-actors/products/index.html">Products</a> · <a href="https://shahzadifizza184-ai.github.io/public-data-actors/sitemap.xml">Sitemap</a></p>
+</footer>
+</div>
+</body>
+</html>
